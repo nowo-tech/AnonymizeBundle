@@ -443,12 +443,10 @@ class AnonymizationHistoryServiceTest extends TestCase
         $this->assertGreaterThanOrEqual(3, count($runs));
 
         // Check that runs are sorted (newest first)
-        if (count($runs) >= 2) {
-            $this->assertGreaterThanOrEqual(
-                $runs[1]['timestamp'] ?? 0,
-                $runs[0]['timestamp'] ?? 0,
-            );
-        }
+        $this->assertGreaterThanOrEqual(
+            $runs[1]['timestamp'] ?? 0,
+            $runs[0]['timestamp'] ?? 0,
+        );
     }
 
     /**

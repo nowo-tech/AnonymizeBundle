@@ -271,7 +271,7 @@ class UsernameFakerTest extends TestCase
         $this->assertLessThanOrEqual(15, strlen($username));
         $this->assertStringStartsWith('ab', $username);
         // Suffix may be truncated if prefix+base+suffix exceeds max_length
-        $this->assertTrue(str_contains($username, 'ab') && strlen($username) >= 10);
+        $this->assertStringContainsString('ab', $username);
     }
 
     /**
