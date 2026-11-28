@@ -692,7 +692,6 @@ final class UtmFakerTest extends TestCase
      */
     public function testGenerateCampaignWithTinyMaxLengthUsesSingleWord(): void
     {
-        $found = false;
         for ($i = 0; $i < 80; ++$i) {
             $result = $this->faker->generate([
                 'type'       => 'campaign',
@@ -702,11 +701,7 @@ final class UtmFakerTest extends TestCase
             $this->assertIsString($result);
             $this->assertLessThanOrEqual(6, strlen($result));
             $this->assertGreaterThanOrEqual(2, strlen($result));
-            if (strlen($result) >= 2 && strlen($result) <= 6) {
-                $found = true;
-            }
         }
-        $this->assertTrue($found);
     }
 
     public function testGenerateCampaignPadsRandomWordNamesUpToMinLength(): void
