@@ -124,7 +124,7 @@ For detailed usage examples, see [USAGE.md](docs/USAGE.md). Standard Symfony hos
 
 ## Requirements
 
-- PHP >= 8.2, < 8.6
+- PHP >= 8.2, < 8.7
 - **Symfony >= 6.4** || >= 7.0 || >= 8.0
 - Doctrine ORM >= 2.13 || >= 3.0
 - Doctrine DBAL >= 3.8.2 || >= 4.0 (since 1.7, with `nowo-tech/transaction-doctrine` ^1.6)
