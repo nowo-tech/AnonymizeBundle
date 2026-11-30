@@ -116,6 +116,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Demo: a from-scratch bring-up (`make up` / `make setup` on empty volumes) works and can be repeated. The MySQL and PostgreSQL containers no longer mount the stale schema dumps `demo/docker/init/*/init.sql` (removed; they pre-created 9 tables and lacked `notifications` etc.), so `doctrine:schema:create` failed with "table already exists" and the PostgreSQL fixture load failed with `relation "notifications" does not exist`. The Makefile (`setup`, `db-reset`) now uses `doctrine:schema:update --force`, which is idempotent, and the fixtures create all data.
+- Demo: Symfony 8.2.
 
 ## [1.7.0] - 2026-11-19
 
