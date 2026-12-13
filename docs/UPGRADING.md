@@ -3,6 +3,7 @@
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 1.7.1](#to-171)
 - [To 1.7.0](#to-170)
 - [To 1.6.2](#to-162)
 - [To 1.6.1](#to-161)
@@ -108,6 +109,14 @@
 - [Notes](#notes-17)
 
 ## Unreleased
+
+## To 1.7.1
+
+From **1.7.0**:
+
+```bash
+composer update nowo-tech/anonymize-bundle
+```
 
 ## To 1.7.0
 

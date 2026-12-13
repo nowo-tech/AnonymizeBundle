@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[1.7.1] - 2026-12-13](#171---2026-12-13)
 - [[1.7.0] - 2026-11-19](#170---2026-11-19)
 - [[1.6.2] - 2026-11-12](#162---2026-11-12)
 - [[1.6.1] - 2026-11-12](#161---2026-11-12)
@@ -105,6 +106,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [[0.0.1] - 2026-01-19](#001---2026-01-19)
 
 ## [Unreleased]
+
+## [1.7.1] - 2026-12-13
 
 ### Changed
 
@@ -503,6 +506,7 @@ _(none)_
 
 ---
 
+[1.7.1]: https://github.com/nowo-tech/AnonymizeBundle/releases/tag/v1.7.1
 [1.7.0]: https://github.com/nowo-tech/AnonymizeBundle/releases/tag/v1.7.0
 [1.6.2]: https://github.com/nowo-tech/AnonymizeBundle/releases/tag/v1.6.2
 [1.6.1]: https://github.com/nowo-tech/AnonymizeBundle/releases/tag/v1.6.1
