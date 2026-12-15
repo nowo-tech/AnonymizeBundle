@@ -33,6 +33,9 @@ use function is_string;
  *   or `__invoke()` method (the documented duck-typed custom faker contract);
  * - every alias pointing to one of the above (e.g. `nowo_anonymize.faker.email`).
  *
+ * Deprecated services and aliases, and controllers (tag `controller.service_arguments`), are never registered:
+ * a controller is not a faker, and referencing a deprecated service makes Symfony report a deprecation.
+ *
  * Services are referenced lazily, so nothing is instantiated until an entity asks for it.
  *
  * @author Héctor Franco Aceituno <hectorfranco@nowo.tech>
@@ -45,6 +48,9 @@ final class AnonymizeServiceLocatorPass implements CompilerPassInterface
 
     /** Tag for entity anonymizer services (implementing RowAnonymizerInterface or EntityAnonymizerServiceInterface is enough). */
     public const ANONYMIZER_TAG = 'nowo_anonymize.entity_anonymizer';
+
+    /** Controllers are never fakers (and the framework ones are deprecated in 8.2). */
+    private const CONTROLLER_TAG = 'controller.service_arguments';
 
     /** Service ids whose `$container` argument receives the plugin locator. */
     private const CONSUMERS = ['nowo_anonymize.faker_factory', AnonymizeService::class];
@@ -76,6 +82,9 @@ final class AnonymizeServiceLocatorPass implements CompilerPassInterface
             $references[$id] = new Reference($id);
         }
         foreach ($container->getAliases() as $aliasId => $alias) {
+            if ($alias->isDeprecated()) {
+                continue;
+            }
             if (isset($ids[(string) $alias])) {
                 $references[$aliasId] = new Reference($aliasId);
             }
@@ -93,7 +102,7 @@ final class AnonymizeServiceLocatorPass implements CompilerPassInterface
      */
     private function isPlugin(ContainerBuilder $container, string $id, Definition $definition): bool
     {
-        if ($definition->isAbstract() || $definition->isSynthetic()) {
+        if ($definition->isAbstract() || $definition->isSynthetic() || $definition->isDeprecated() || $definition->hasTag(self::CONTROLLER_TAG)) {
             return false;
         }
         if ($definition->hasTag(self::FAKER_TAG) || $definition->hasTag(self::ANONYMIZER_TAG)) {

@@ -107,6 +107,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The plugin locator (`AnonymizeServiceLocatorPass`) no longer registers deprecated services or deprecated aliases, nor services tagged `controller.service_arguments`. The duck-typed rule (public `generate()` or `__invoke()`) picked up the deprecated framework `RedirectController` and `TemplateController`, so Symfony 8.2 reported deprecations when the locator was injected into `nowo_anonymize.faker_factory` and `AnonymizeService`.
+
 ## [1.7.1] - 2026-12-13
 
 ### Changed
