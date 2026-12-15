@@ -113,6 +113,33 @@ final class AnonymizeServiceLocatorPassTest extends TestCase
         );
     }
 
+    public function testDeprecatedServicesAliasesAndControllersAreSkipped(): void
+    {
+        $container = $this->loadBundle();
+        $container->register('app.ok_faker', InterfaceFaker::class);
+        $container->register('app.deprecated_faker', InterfaceFaker::class)
+            ->setDeprecated('acme/pkg', '1.0', 'The "%service_id%" service is deprecated.');
+        $container->register('app.deprecated_public_duck', DuckTypedFaker::class)->setPublic(true)
+            ->setDeprecated('acme/pkg', '1.0', 'The "%service_id%" service is deprecated.');
+        $container->register('app.controller_invokable', InvokableFaker::class)->setPublic(true)
+            ->addTag('controller.service_arguments');
+        $container->register('app.controller_tagged', InterfaceFaker::class)
+            ->addTag(AnonymizeServiceLocatorPass::FAKER_TAG)
+            ->addTag('controller.service_arguments');
+        $container->setAlias('app.ok_alias', 'app.ok_faker');
+        $container->setAlias('app.deprecated_alias', 'app.ok_faker')
+            ->setDeprecated('acme/pkg', '1.0', 'The "%alias_id%" alias is deprecated.');
+
+        (new AnonymizeServiceLocatorPass())->process($container);
+
+        $ids = $this->locatorIds($container, FakerFactory::SERVICE_NAME);
+        self::assertContains('app.ok_faker', $ids);
+        self::assertContains('app.ok_alias', $ids);
+        foreach (['app.deprecated_faker', 'app.deprecated_public_duck', 'app.controller_invokable', 'app.controller_tagged', 'app.deprecated_alias'] as $unexpected) {
+            self::assertNotContains($unexpected, $ids, $unexpected);
+        }
+    }
+
     public function testCompiledFactoryResolvesBuiltInAndPrivateCustomFakers(): void
     {
         $container = $this->loadBundle();
