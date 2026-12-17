@@ -32,6 +32,10 @@ This guide covers how to use the Anonymize Bundle in your Symfony application.
   - [UTM Faker](#utm-faker)
   - [Copy Faker](#copy-faker)
 - [Using it from a DDD / hexagonal application](#using-it-from-a-ddd--hexagonal-application)
+  - [Two ways to select what is anonymized](#two-ways-to-select-what-is-anonymized)
+  - [What it touches](#what-it-touches)
+  - [Keeping domain logic out of the attributes](#keeping-domain-logic-out-of-the-attributes)
+  - [Known limitations](#known-limitations)
 - [Event System](#event-system)
 - [Forms in Twig (REQ-TWIG-005)](#forms-in-twig-req-twig-005)
 
