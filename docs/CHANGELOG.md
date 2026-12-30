@@ -718,7 +718,7 @@ _(none)_
 
 ### Documentation
 
-- **README.md**: TOC entry for [Tests and coverage](#tests-and-coverage); roadmap status **1.0.40**.
+- **README.md**: TOC entry for [Tests and coverage](../README.md#tests-and-coverage); roadmap status **1.0.40**.
 - **UPGRADING.md**: section for 1.0.40.
 
 ---
@@ -1100,7 +1100,7 @@ _(none)_
 
 - **`EmailFaker`**: `ensure_unique` (default `true`), `unique_field` (default `id`), and `unique_separator` (default `.`) options to avoid unique constraint violations on email columns.
 - **Tests**: cases in `EmailFakerTest` for uniqueness suffix and custom field.
-- **CI / repository**: [CodeRabbit](.github/workflows/coderabbit.yml) workflow and [`.coderabbit.yaml`](.coderabbit.yaml) configuration.
+- **CI / repository**: [CodeRabbit](../.github/workflows/coderabbit.yml) workflow and [`.coderabbit.yaml`](../.coderabbit.yaml) configuration.
 - **Spec Kit**: baseline in [`specs/001-baseline/`](../specs/001-baseline/), constitution in [`.specify/`](../.specify/), `speckit-*` skills in [`.cursor/skills/`](../.cursor/skills/); manual in [SPEC-KIT.md](SPEC-KIT.md).
 
 ### Changed
@@ -1215,15 +1215,15 @@ _(none)_
 
 ### Added
 
-- **Repository / GitHub**: issue templates (bug, feature, support), pull request template, [CODEOWNERS](.github/CODEOWNERS), and [SECURITY](.github/SECURITY.md) under `.github/`.
-- **Tooling**: [`.scripts/php-coverage-percent.sh`](.scripts/php-coverage-percent.sh) and `make coverage-php-percent` target (and `make help` entry) to read PHP line % from the coverage report.
+- **Repository / GitHub**: issue templates (bug, feature, support), pull request template, [CODEOWNERS](../.github/CODEOWNERS), and [SECURITY](../.github/SECURITY.md) under `.github/`.
+- **Tooling**: [`.scripts/php-coverage-percent.sh`](../.scripts/php-coverage-percent.sh) and `make coverage-php-percent` target (and `make help` entry) to read PHP line % from the coverage report.
 - **Tests**: additional cases in `DatabaseExportServiceTest` (SQLite when `copy()` fails; `exportMongoDB` branches with output directory, `exec` failure, and missing dump subdirectory) and in `DbalHelperTest` (real Doctrine SQLite platform).
 
 ### Changed
 
 - **Composer**: `symfony/*` constraints widened to `^6.0` (was `^6.1`); `composer test` / `test-coverage` use `phpunit --color=always`. **Note**: README still states Symfony **6.1+** as the effective requirement due to `#[Autowire]`.
 - **PatternMatcher**: patterns with `|` (OR) are evaluated **before** `%`/`_` wildcards so each alternative can use SQL LIKE matching (more intuitive behavior; tests updated).
-- **Repo scripts**: helper commands moved from `scripts/` to [`.scripts/`](.scripts/) (`test-commands.sh`, `reload-mongodb-fixtures.sh`); documentation and Makefile point to the new paths.
+- **Repo scripts**: helper commands moved from `scripts/` to [`.scripts/`](../.scripts/) (`test-commands.sh`, `reload-mongodb-fixtures.sh`); documentation and Makefile point to the new paths.
 - **Demos (Makefile / docker-compose)**: after `make up`, demo URL is shown using `PORT` from `.env` / `.env.example`; public DNS (8.8.8.8 / 8.8.4.4) added to `php` services to mitigate Docker/WSL resolution failures during `composer install`. `demo/Makefile` groups all three demo URLs on startup.
 
 ### Fixed
