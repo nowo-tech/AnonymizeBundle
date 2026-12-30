@@ -7,8 +7,9 @@
 
 **Package**: `nowo-tech/anonymize-bundle`  
 **Configuration root**: `nowo_anonymize`  
-**Runtime**: PHP **8.2+**, Symfony **6.1+** (see `composer.json` and README)  
-**Code inventory**: [`code-inventory.md`](code-inventory.md)
+**Runtime**: PHP **8.2+**, Symfony **6.4+** (see `composer.json` and README)  
+**Code inventory**: [`code-inventory.md`](code-inventory.md)  
+**Integrator specification**: [`docs/SPEC-DRIVEN-DEVELOPMENT.md`](../../docs/SPEC-DRIVEN-DEVELOPMENT.md) (integrator docs: [installation](../../docs/INSTALLATION.md), [configuration](../../docs/CONFIGURATION.md), [usage](../../docs/USAGE.md))
 
 ---
 
@@ -104,6 +105,21 @@ Doctrine entity anonymization for **dev/test** environments: PHP attributes mark
 - **FR-DOCS-001**: All files under `docs/` are written in **English** (including examples and descriptive text).
 - **FR-DOCS-002**: Integrator docs (`USAGE.md`, `CONFIGURATION.md`, `INSTALLATION.md`, `FAKERS.md`, `CHANGELOG.md`, `UPGRADING.md`) stay aligned with public API and configuration.
 - **FR-DOCS-003**: Coverage improvement notes live in [`docs/TEST_COVERAGE_PROPOSAL.md`](../../docs/TEST_COVERAGE_PROPOSAL.md).
+
+---
+
+## Key entities
+
+- **Anonymization rules**: the `Anonymize` (class) and `AnonymizeProperty` (property) attributes, or the `nowo_anonymize.entities` configuration for classes without attributes.
+- **`AnonymizeTarget`**: the description of one class to anonymize that row anonymizers and events receive. It holds names only, never connection parameters or row data.
+- **Fakers**: `FakerInterface` implementations, chosen by `FakerType` or by service name.
+- **Run metadata**: history and statistics files under `history_dir` and `stats_output_dir`.
+
+## Assumptions
+
+- The host application uses Doctrine ORM and DBAL and provides the connections to anonymize.
+- Runs happen in the `dev` or `test` kernel environment, on data that may be overwritten.
+- Custom fakers and row anonymizers are services of the host application.
 
 ---
 
