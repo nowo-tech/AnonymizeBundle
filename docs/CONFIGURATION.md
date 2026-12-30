@@ -18,6 +18,7 @@
   - [environment_protection](#environment_protection)
   - [entities (since 1.5)](#entities-since-15)
 - [Environment-Specific Configuration](#environment-specific-configuration)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 - [Command-Line Overrides](#command-line-overrides)
 - [Using FakerFactory in your own services](#using-fakerfactory-in-your-own-services)
 - [Available Commands](#available-commands)
@@ -285,6 +286,29 @@ nowo_anonymize:
 nowo_anonymize:
     batch_size: 50  # Smaller batch size for testing
 ```
+
+## Runtime settings (REQ-RUNTIME-004)
+
+**None DB-capable; every setting is env-only.** This is the documentation-only path of REQ-RUNTIME-004 (rule 6). The
+bundle has no web interface: its settings are defaults of development console commands that rewrite or export the very
+database a stored value would be read from. The rest are guards, keys and wiring.
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `hash_preserve.key` | string\|null | `null` (reads `NOWO_ANONYMIZE_HASH_KEY`) | **yes** | yes | **key of the application itself**: HMAC key of the pseudonyms; whoever holds it can confirm a guessed value |
+| `hash_preserve.default_salt` | string\|null | `null` | **yes** | yes | deprecated alias of `hash_preserve.key` |
+| `environment_protection.blocked_dsn_substrings` | list | see [environment_protection](#environment_protection) (9 markers) | no | yes | **security control**: stops the commands on a production database; a value read from that database could lift it |
+| `connections` | list | `[]` (every connection) | no | yes | which databases the commands rewrite; read before any of them is opened |
+| `dry_run` | bool | `false` | no | yes | **security control**: whether the run changes data |
+| `locale`, `batch_size` | string / int (≥ 1) | `en_US` / `100` | no | yes | console default; the same command rewrites the database a stored value would come from |
+| `stats_output_dir`, `history_dir` | string | `%kernel.project_dir%/var/stats` / `%kernel.project_dir%/var/anonymize_history` | no | yes | path on disk the commands write to |
+| `export.enabled` | bool | `false` | no | yes | **security control**: whether a copy of a database may be written to disk |
+| `export.output_dir`, `.filename_pattern`, `.auto_gitignore` | string / string / bool | `%kernel.project_dir%/var/exports` / `{connection}_{database}_{date}_{time}.{format}` / `true` | no | yes | **security control**: where the copy is written and whether it is kept out of Git |
+| `export.connections` | list | `[]` (every connection) | no | yes | which databases are exported; read before any of them is opened |
+| `export.compression`, `.timeout` | enum / int (≥ 1, s) | `gzip` / `180` | no | yes | console default and resource limit of the export processes |
+| `entities.<class>.connection`, `.include_patterns`, `.exclude_patterns`, `.mark_anonymized` | string\|null / map / map / bool | `null` / `[]` / `[]` / `false` | no | yes | **security control**: which rows are anonymized; the class names are checked when the container is built |
+| `entities.<class>.anonymize_service`, `.truncate`, `.truncate_order` | string\|null / bool / int\|null | `null` / `false` / `null` | no | yes | compile-time wiring (service id) and whether a table is emptied |
+| `entities.<class>.properties.<field>.type`, `.weight`, `.service`, `.options`, `.include_patterns`, `.exclude_patterns` | string / int\|null / string\|null / map / map / map | required / `null` / `null` / `[]` / `[]` / `[]` | no | yes | **security control**: which fields are anonymized and how |
 
 ## Command-Line Overrides
 
